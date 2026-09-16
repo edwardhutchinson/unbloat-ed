@@ -13,3 +13,5 @@ split_horizontal = "prefix+\""
 
 detach = "prefix+d"
 
+new_workspace = "prefix+shift+c"
+
