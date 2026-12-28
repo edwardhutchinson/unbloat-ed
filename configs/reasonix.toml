@@ -1,0 +1,35 @@
+ default_model = "deepseek-flash"
+
+[agent]
+reasoning_language = "en"
+compact_ratio = 0.8                # editable as 30–85% in Settings or CLI
+# planner_model = "deepseek-pro"     # optional read-only planner
+
+[[providers]]
+name        = "deepseek-flash"
+kind        = "openai"
+base_url    = "https://api.deepseek.com"
+model       = "deepseek-v4-flash"
+api_key_env = "DEEPSEEK_API_KEY"
+
+[tools]
+enabled = []                                  # empty = all built-ins
+bash_timeout_seconds = 120
+mcp_call_timeout_seconds = 300
+
+[permissions]
+mode  = "ask"                                # ask|allow|deny
+deny  = ["Bash(rm -rf*)", "Bash(git push*)"]
+allow = []
+ask = []
+
+[sandbox]
+workspace_root = ""                          # empty = current dir
+allow_write = ["/tmp"]
+forbid_read = ["${HOME}/.ssh"]
+
+[serve]
+auth_mode = "none"                           # none|token|password
+behind_proxy = false                         # true only behind trusted proxy
+
+[[plugins]]
