@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skipper"
+  short_description: "Work through a repo's open tickets"
+policy:
+  allow_implicit_invocation: false
